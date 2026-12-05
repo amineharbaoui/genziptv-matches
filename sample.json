@@ -1,0 +1,31 @@
+{
+  "matches": [
+    {"id": 1001, "utcDate": "2026-12-05T12:30:00Z", "status": "TIMED", "competition": {"name": "Premier League", "code": "PL"},
+     "homeTeam": {"id": 61, "name": "Chelsea FC", "shortName": "Chelsea", "tla": "CHE"},
+     "awayTeam": {"id": 64, "name": "Liverpool FC", "shortName": "Liverpool", "tla": "LIV"}},
+    {"id": 1002, "utcDate": "2026-12-05T14:30:00Z", "status": "TIMED", "competition": {"name": "Bundesliga", "code": "BL1"},
+     "homeTeam": {"id": 3, "name": "Bayer 04 Leverkusen", "shortName": "Leverkusen", "tla": "B04"},
+     "awayTeam": {"id": 18, "name": "Borussia Mönchengladbach", "shortName": "M'gladbach", "tla": "BMG"}},
+    {"id": 1003, "utcDate": "2026-12-05T15:00:00Z", "status": "SCHEDULED", "competition": {"name": "Premier League", "code": "PL"},
+     "homeTeam": {"id": 66, "name": "Manchester United FC", "shortName": "Man United", "tla": "MUN"},
+     "awayTeam": {"id": 1076, "name": "Coventry City FC", "shortName": "Coventry", "tla": "COV"}},
+    {"id": 1004, "utcDate": "2026-12-06T20:00:00Z", "status": "TIMED", "competition": {"name": "Primera Division", "code": "PD"},
+     "homeTeam": {"id": 78, "name": "Club Atlético de Madrid", "shortName": "Atleti", "tla": "ATL"},
+     "awayTeam": {"id": 80, "name": "RCD Espanyol de Barcelona", "shortName": "Espanyol", "tla": "ESP"}},
+    {"id": 1005, "utcDate": "2026-12-08T20:00:00Z", "status": "TIMED", "competition": {"name": "UEFA Champions League", "code": "CL"},
+     "homeTeam": {"id": 524, "name": "Paris Saint-Germain FC", "shortName": "PSG", "tla": "PSG"},
+     "awayTeam": {"id": 9999, "name": "FK Somewhere United 1911", "shortName": "Somewhere", "tla": "SOM"}},
+    {"id": 1006, "utcDate": "2026-12-09T20:00:00Z", "status": "TIMED", "competition": {"name": "UEFA Champions League", "code": "CL"},
+     "homeTeam": {"id": 5, "name": "FC Bayern München", "shortName": "Bayern", "tla": "FCB"},
+     "awayTeam": {"id": null, "name": null, "shortName": null, "tla": null}},
+    {"id": 1007, "utcDate": "2026-12-05T12:30:00Z", "status": "TIMED", "competition": {"name": "Championship", "code": "ELC"},
+     "homeTeam": {"id": 1, "name": "Derby County FC", "shortName": "Derby", "tla": "DER"},
+     "awayTeam": {"id": 2, "name": "Stoke City FC", "shortName": "Stoke", "tla": "STK"}},
+    {"id": 1008, "utcDate": "2026-12-04T20:00:00Z", "status": "FINISHED", "competition": {"name": "Ligue 1", "code": "FL1"},
+     "homeTeam": {"id": 516, "name": "Olympique de Marseille", "shortName": "Marseille", "tla": "OM"},
+     "awayTeam": {"id": 523, "name": "Olympique Lyonnais", "shortName": "Lyon", "tla": "OL"}},
+    {"id": 1009, "utcDate": "2026-12-06T19:45:00Z", "status": "POSTPONED", "competition": {"name": "Serie A", "code": "SA"},
+     "homeTeam": {"id": 98, "name": "AC Milan", "shortName": "Milan", "tla": "MIL"},
+     "awayTeam": {"id": 108, "name": "FC Internazionale Milano", "shortName": "Inter", "tla": "INT"}}
+  ]
+}
