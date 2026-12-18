@@ -1,16 +1,18 @@
 #!/usr/bin/env kotlin
 
-// Writes matches.json: the coming week's matches of the top competitions, each team under every name
-// a TV guide may give it. The app reads this file to look for the channels that show each match.
+// Writes matches.json: the coming week's matches of the competitions listed below, each team under every
+// name a TV guide may give it. The app reads this file to look for the channels that show each match.
 //
-//   FOOTBALL_DATA_TOKEN=… kotlinc -script matches.main.kts     fetch the coming week, write matches.json
-//   kotlinc -script matches.main.kts sample.json               the same from a saved answer, to the screen
+//   FOOTBALL_DATA_TOKEN=… kotlinc -script matches.main.kts               fetch the coming week, write matches.json
+//   kotlinc -script matches.main.kts sample.json sample.fifa.en.json …   the same from saved answers, to the screen;
+//                                                                        the calendar's English answer before its others
 //
 // Run it from the folder that holds teams.json.
 
 @file:DependsOn("com.google.code.gson:gson:2.11.0")
 
 import com.google.gson.GsonBuilder
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import java.io.File
@@ -23,19 +25,64 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
+import kotlin.system.exitProcess
 
-/** The competitions whose matches are listed, by football-data.org code, with the name the app shows. */
-val competitions =
+/** The competitions football-data.org gives on its free plan, by its code, with the name the app shows. */
+val footballData =
   mapOf(
-    "CL" to "Champions League",
     "PL" to "Premier League",
-    "PD" to "La Liga",
+    "PD" to "LaLiga",
     "SA" to "Serie A",
-    "BL1" to "Bundesliga",
     "FL1" to "Ligue 1",
-    "WC" to "World Cup",
-    "EC" to "Euro",
+    "BL1" to "Bundesliga",
+    "DED" to "Eredivisie",
+    "PPL" to "Liga Portugal",
+    "CL" to "Champions League",
   )
+
+/**
+ * The competitions football-data.org does not give on that plan, by their id in FIFA's match calendar, which
+ * names every team in four languages. An id is found at https://api.fifa.com/api/v3/competitions/search?name=…
+ */
+val fifa =
+  mapOf(
+    "2000000091" to "Saudi Pro League",
+    "482ofyysbdbeoxauk19yg7tdt" to "Süper Lig",
+    "2000000128" to "Liga Profesional Argentina",
+    "2000000103" to "MLS",
+    "2000001041" to "Europa League",
+    "c7b8o53flg36wbuevfzy3lb10" to "Conference League",
+    "2000001035" to "Copa Libertadores",
+    "2000001042" to "Copa Sudamericana",
+    "2000001033" to "AFC Champions League Elite",
+    "10005" to "FIFA Club World Cup",
+    "17" to "World Cup",
+    "520" to "World Cup qualifiers",
+    "8tddm56zbasf57jkkay4kbf11" to "Euro",
+    "504" to "Nations League",
+    "400132623" to "Africa Cup of Nations",
+    "400125862" to "Copa América",
+    "400132628" to "Asian Cup",
+    "2hj3286pqov1g1g59k2t2qcgm" to "FA Cup",
+    "6694fff47wqxl10lrd9tb91f8" to "Coppa Italia",
+    "486rhdgz7yc0sygziht7hje65" to "DFB-Pokal",
+    "3n9mk5b2mxmq831wfmv6pu86i" to "Coupe de France",
+    "f4jc2cc5nq7flaoptpi5ua4k4" to "Tunisian Ligue 1",
+    "1eruend45vd20g9hbrpiggs5u" to "Botola Pro",
+    "2000000060" to "Algerian Ligue 1",
+    "83ib9ygyuj24tov28t0ihv2le" to "Libyan Premier League",
+    "2000000054" to "Egyptian Premier League",
+  )
+
+/**
+ * The competitions of football-data.org in FIFA's calendar. It is asked about them only for what it calls their
+ * teams in the four languages: their matches are football-data.org's.
+ */
+val namesOnly = listOf("2000000000", "2000000037", "2000000026", "2000000018", "2000000019", "2000000022", "2000000033", "2000001032")
+
+/** The languages FIFA's calendar is asked in. English comes first: it gives the name to show. */
+val languages = listOf("en", "fr", "es", "ar")
 
 /** How far ahead matches are listed. football-data.org answers for ten days at most. */
 val days = 7L
@@ -43,12 +90,15 @@ val days = 7L
 /** A match in any other state was played, called off or put back. */
 val coming = setOf("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED")
 
+/** The same in FIFA's calendar: to be played, being played, and about to start with the line-ups out. */
+val comingFifa = setOf(1, 3, 12)
+
 /** What the terms of football-data.org ask to be shown wherever the data is. */
 val source = "Football data provided by the Football-Data.org API"
 
-/** Words of a club's full name that no guide writes: "FC", "1.", "04". */
+/** Words of a club's full name that no guide writes: "FC", "1.", "04", and in Arabic "club", "sporting", "of football". */
 val affixes =
-  setOf("fc", "afc", "cf", "cfc", "sc", "sco", "ac", "acf", "as", "ss", "ssc", "us", "rc", "rcd", "cd", "ud", "sd", "ca", "sv", "vfb", "vfl", "tsg", "fsv", "sl", "bc", "osc", "ogc", "aj", "es", "kv", "fk", "sk", "gnk", "bsc", "pae", "calcio")
+  setOf("fc", "afc", "cf", "cfc", "sc", "sco", "ac", "acf", "as", "ss", "ssc", "us", "rc", "rcd", "cd", "ud", "sd", "ca", "sv", "vfb", "vfl", "tsg", "fsv", "sl", "bc", "osc", "ogc", "aj", "es", "kv", "fk", "sk", "gnk", "bsc", "pae", "calcio", "نادي", "النادي", "الرياضي", "الرياضية", "لكرة", "القدم")
 
 val marks = Regex("\\p{M}+")
 val notWord = Regex("[^\\p{L}\\p{N}]+")
@@ -81,57 +131,201 @@ for (group in JsonParser.parseString(File("teams.json").readText()).asJsonArray)
   }
 }
 
+/**
+ * Every name of a team, the name to show first: those [known] of it already, then [shown], then those the
+ * source [given] it, without the words no guide writes.
+ */
+fun names(known: List<String>?, shown: String, given: List<String>): List<String> =
+  spellings(known.orEmpty() + shown + given.map(::bare).filter { fold(it).length >= 3 })
+
+/** "Al Ittihad FC" as it is shown: "Al Ittihad". What stands in front stays: "US Monastir" is not "Monastir" to its followers. */
+fun ending(name: String) = name.split(' ').dropLastWhile { fold(it) in affixes }.joinToString(" ").ifEmpty { name }
+
+fun JsonObject.text(key: String): String? = get(key)?.takeUnless { it.isJsonNull }?.asString?.takeIf { it.isNotBlank() }
+
+val gson = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
+
+fun entry(id: String, kickoff: Long, competition: String, home: List<String>, away: List<String>) =
+  JsonObject().apply {
+    addProperty("id", id)
+    addProperty("kickoff", kickoff)
+    addProperty("competition", competition)
+    add("home", gson.toJsonTree(home))
+    add("away", gson.toJsonTree(away))
+  }
+
+var skipped = 0
+
+/** The matches of the calendar that were left out, by their ids: every language names them again. */
+val unset = HashSet<String>()
+
+// FIFA's calendar
+
+/** A match of the calendar, its teams by their ids. */
+class Listed(val id: String, val kickoff: Long, val competition: String, val home: String, val away: String)
+
+val listed = LinkedHashMap<String, Listed>()
+
+/** Every name the calendar gave a team, by the team's id: the English ones first. */
+val given = HashMap<String, LinkedHashSet<String>>()
+
+/**
+ * Takes in one answer of the calendar: the matches that are coming, and the names of every team in the
+ * answer's language. Returns how many matches the answer holds, of any kind.
+ */
+fun read(answer: String): Int {
+  val results = JsonParser.parseString(answer).asJsonObject.getAsJsonArray("Results")
+  for (element in results) {
+    val match = element.asJsonObject
+    val sides =
+      listOf("Home", "Away").map { side ->
+        // Before a draw a side is only a place in the table.
+        val team = match[side]?.takeIf { it.isJsonObject }?.asJsonObject
+        val id = team?.text("IdTeam")
+        val said = team?.get("TeamName")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { it.asJsonObject.text("Description") }.orEmpty()
+        if (id != null && said.isNotEmpty()) given.getOrPut(id) { LinkedHashSet() } += said + listOfNotNull(team.text("ShortClubName"))
+        id.takeIf { said.isNotEmpty() }
+      }
+    val competition = fifa[match.text("IdCompetition")] ?: continue
+    if (runCatching { match["MatchStatus"].asInt }.getOrNull() !in comingFifa) continue
+    val id = match.text("IdMatch") ?: continue
+    val kickoff = runCatching { Instant.parse(match.text("Date")).epochSecond }.getOrNull()
+    // A day without an hour is a match that has no kick-off time yet.
+    if (sides.any { it == null } || kickoff == null || match["TimeDefined"]?.takeUnless { it.isJsonNull }?.asBoolean != true) {
+      unset += id
+      continue
+    }
+    listed.putIfAbsent(id, Listed(id, kickoff, competition, sides[0]!!, sides[1]!!))
+  }
+  return results.size()
+}
+
+/**
+ * What the calendar calls its teams, by their English names, for the clubs football-data.org lists too.
+ * Kept apart from teams.json: the calendar has clubs of one name in several countries.
+ */
+val learned = HashMap<String, List<String>>()
+
+/** The matches read so far, their teams named. Every team the calendar named is learned, also those of no match that is listed. */
+fun fifaMatches(): List<JsonObject> {
+  val named =
+    given.mapValues { (_, heard) ->
+      val said = heard.toList()
+      val english = said.first()
+      // teams.json is looked up under the names in Latin letters only: an Arabic short name stands for clubs of several countries.
+      val keys = said.map(::fold).filter { name -> name.all { it == ' ' || it in 'a'..'z' || it.isDigit() } }.flatMap { listOf(it, fold(ending(it)), fold(bare(it))) }.distinct()
+      names(keys.firstNotNullOfOrNull { groups[it] }, ending(english), said).also { all -> for (key in listOf(english, ending(english), bare(english))) learned.putIfAbsent(fold(key), all) }
+    }
+  return listed.values.map { entry("ff-${it.id}", it.kickoff, it.competition, named.getValue(it.home), named.getValue(it.away)) }
+}
+
+// football-data.org
+
 val unnamed = sortedSetOf<String>()
 
 /** Every name of a team, or null while the team is not known yet, as before a draw. */
 fun names(team: JsonObject): List<String>? {
-  val name = team["name"]?.takeUnless { it.isJsonNull }?.asString?.takeIf { it.isNotBlank() } ?: return null
-  val short = team["shortName"]?.takeUnless { it.isJsonNull }?.asString?.takeIf { it.isNotBlank() }
-  val known = listOfNotNull(name, bare(name), short).firstNotNullOfOrNull { groups[fold(it)] }
-  if (known != null) return spellings(known)
-  // A club teams.json does not have is still found under its English names.
-  unnamed += name
-  return spellings(listOfNotNull(short, bare(name)).filter { fold(it).length >= 3 }.ifEmpty { listOf(name) })
+  val name = team.text("name") ?: return null
+  val short = team.text("shortName")
+  val keys = listOfNotNull(name, bare(name), short).map(::fold)
+  // The names teams.json has, then those the calendar has: in the four languages, for a club of any country.
+  val known = keys.firstNotNullOfOrNull { groups[it] }.orEmpty() + keys.firstNotNullOfOrNull { learned[it] }.orEmpty()
+  // A club that neither has is still found under its English names.
+  if (known.isEmpty()) unnamed += name
+  return names(known, short ?: bare(name).ifEmpty { name }, listOf(name))
 }
 
-val saved = args.firstOrNull()
-val answer =
-  if (saved != null) {
-    File(saved).readText()
-  } else {
-    val token = System.getenv("FOOTBALL_DATA_TOKEN")?.takeIf { it.isNotBlank() } ?: error("FOOTBALL_DATA_TOKEN is not set")
-    val today = LocalDate.now(ZoneOffset.UTC)
-    val request =
-      HttpRequest.newBuilder(URI("https://api.football-data.org/v4/matches?dateFrom=$today&dateTo=${today.plusDays(days)}"))
-        .header("X-Auth-Token", token)
-        .timeout(Duration.ofSeconds(60))
-        .build()
-    val response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString())
-    check(response.statusCode() == 200) { "football-data.org answered ${response.statusCode()}: ${response.body().take(300)}" }
-    response.body()
+fun footballDataMatches(answer: String): List<JsonObject> =
+  JsonParser.parseString(answer).asJsonObject.getAsJsonArray("matches").mapNotNull { element ->
+    val match = element.asJsonObject
+    val competition = runCatching { footballData[match.getAsJsonObject("competition")["code"].asString] }.getOrNull() ?: return@mapNotNull null
+    if (runCatching { match["status"].asString }.getOrNull() !in coming) return@mapNotNull null
+    runCatching {
+        val home = names(match.getAsJsonObject("homeTeam"))!!
+        val away = names(match.getAsJsonObject("awayTeam"))!!
+        entry("fd-${match["id"].asLong}", Instant.parse(match["utcDate"].asString).epochSecond, competition, home, away)
+      }
+      .onFailure { skipped++ }
+      .getOrNull()
   }
 
-var skipped = 0
-val matches =
-  JsonParser.parseString(answer)
-    .asJsonObject
-    .getAsJsonArray("matches")
-    .mapNotNull { element ->
-      val match = element.asJsonObject
-      val competition = runCatching { competitions[match.getAsJsonObject("competition")["code"].asString] }.getOrNull() ?: return@mapNotNull null
-      if (runCatching { match["status"].asString }.getOrNull() !in coming) return@mapNotNull null
+// Fetching
+
+val client = HttpClient.newHttpClient()
+
+/** The body a server answers with, asked up to three times. */
+fun get(url: String, vararg headers: String): String {
+  val request = HttpRequest.newBuilder(URI(url)).timeout(Duration.ofSeconds(60)).apply { if (headers.isNotEmpty()) headers(*headers) }.build()
+  var last = ""
+  repeat(3) { attempt ->
+    if (attempt > 0) Thread.sleep(10_000L * attempt)
+    runCatching { client.send(request, HttpResponse.BodyHandlers.ofString()) }
+      .onSuccess { if (it.statusCode() == 200) return it.body() else last = "answered ${it.statusCode()}: ${it.body().take(200)}" }
+      .onFailure { last = it.toString() }
+  }
+  error("${request.uri().host} $last")
+}
+
+/** The matches a source failed to give this time and gave the last time, where they are still to come. */
+fun kept(prefix: String, now: Long): List<JsonObject> =
+  runCatching { JsonParser.parseString(File("matches.json").readText()).asJsonObject.getAsJsonArray("matches").map { it.asJsonObject } }
+    .getOrNull()
+    .orEmpty()
+    .filter { it["id"].asString.startsWith(prefix) && it["kickoff"].asLong > now - 3 * 3600 }
+
+val saved = args.toList()
+val failed = ArrayList<String>()
+val matches: List<JsonObject> =
+  if (saved.isNotEmpty()) {
+    val (calendar, other) = saved.map { File(it).readText() }.partition { JsonParser.parseString(it).asJsonObject.has("Results") }
+    calendar.forEach(::read)
+    // The calendar first: football-data.org's clubs take the names it has for them.
+    fifaMatches() + other.flatMap(::footballDataMatches)
+  } else {
+    val now = Instant.now()
+    val today = LocalDate.now(ZoneOffset.UTC)
+    val fromFifa =
       runCatching {
-          val home = names(match.getAsJsonObject("homeTeam"))!!
-          val away = names(match.getAsJsonObject("awayTeam"))!!
-          linkedMapOf("id" to "fd-${match["id"].asLong}", "kickoff" to Instant.parse(match["utcDate"].asString).epochSecond, "competition" to competition, "home" to home, "away" to away)
+          // From three hours back, so that a match that is on stays listed.
+          val window = "from=${now.truncatedTo(ChronoUnit.HOURS).minus(3, ChronoUnit.HOURS)}&to=${today.plusDays(days + 1)}T00:00:00Z"
+          // ponytail: one answer holds 500 matches at most. A week of one competition is far fewer, but for the
+          // first rounds of the FA Cup; follow the answer's ContinuationToken if those are ever wanted.
+          fun ask(id: String, language: String) = read(get("https://api.fifa.com/api/v3/calendar/matches?idCompetition=$id&$window&language=$language&count=500"))
+          for (id in fifa.keys + namesOnly) {
+            // A competition with no match this week is not asked about in the other languages.
+            if (ask(id, languages.first()) > 0) languages.drop(1).forEach { ask(id, it) }
+          }
+          fifaMatches()
         }
-        .onFailure { skipped++ }
-        .getOrNull()
-    }
-    .sortedBy { it["kickoff"] as Long }
+        .getOrElse {
+          failed += "FIFA's calendar: ${it.message}"
+          kept("ff-", now.epochSecond)
+        }
+    val fromFootballData =
+      runCatching {
+          val token = System.getenv("FOOTBALL_DATA_TOKEN")?.takeIf { it.isNotBlank() } ?: error("FOOTBALL_DATA_TOKEN is not set")
+          footballDataMatches(get("https://api.football-data.org/v4/matches?dateFrom=$today&dateTo=${today.plusDays(days)}", "X-Auth-Token", token))
+        }
+        .getOrElse {
+          failed += "football-data.org: ${it.message}"
+          kept("fd-", now.epochSecond)
+        }
+    fromFifa + fromFootballData
+  }
 
-val json = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(linkedMapOf("source" to source, "matches" to matches)) + "\n"
+val sorted = matches.sortedBy { it["kickoff"].asLong }
+val file = JsonObject().apply {
+  addProperty("source", source)
+  add("matches", gson.toJsonTree(sorted))
+}
+val json = gson.toJson(file as JsonElement) + "\n"
 
-if (saved != null) print(json) else File("matches.json").writeText(json)
-System.err.println("${matches.size} matches, $skipped left out for a team or a time that is not set yet")
+if (saved.isNotEmpty()) print(json) else File("matches.json").writeText(json)
+System.err.println("${sorted.size} matches, ${skipped + unset.size} left out for a team or a time that is not set yet")
+System.err.println(sorted.groupingBy { it["competition"].asString }.eachCount().entries.joinToString { "${it.key} ${it.value}" })
 if (unnamed.isNotEmpty()) System.err.println("not in teams.json, listed under their English names only: ${unnamed.joinToString()}")
+// A source that failed keeps the matches it gave the last time, and the job still fails, so that it is seen.
+if (failed.isNotEmpty()) {
+  failed.forEach { System.err.println("FAILED, kept what the last run had: $it") }
+  exitProcess(1)
+}

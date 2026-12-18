@@ -21,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check the script on a saved answer
-        run: kotlinc -script matches.main.kts sample.json | diff - sample.expected.json
+      - name: Check the script on saved answers
+        run: kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json | diff - sample.expected.json
 
       - name: Fetch the coming week
         env:
@@ -30,6 +30,8 @@ jobs:
         run: kotlinc -script matches.main.kts
 
       - name: Publish
+        # Also when one source failed: the file then holds its matches of the last run beside the fresh ones of the other.
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

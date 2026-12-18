@@ -1,0 +1,184 @@
+{
+  "Results": [
+    {
+      "IdCompetition": "f4jc2cc5nq7flaoptpi5ua4k4",
+      "IdMatch": "6zabn41l3bcm4l5dx82rjvgus",
+      "Date": "2026-12-22T13:00:00Z",
+      "MatchStatus": 1,
+      "TimeDefined": true,
+      "Home": {
+        "IdTeam": "1929173",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "الترجي"
+          }
+        ],
+        "ShortClubName": "Tunis"
+      },
+      "Away": {
+        "IdTeam": "2147482335",
+        "TeamName": [
+          {
+            "Locale": "ar-sa",
+            "Description": "الترجي الجرجيسي"
+          }
+        ],
+        "ShortClubName": "ESZ"
+      }
+    },
+    {
+      "IdCompetition": "2000000091",
+      "IdMatch": "89wyi4t2hcthu55n02uafetxw",
+      "Date": "2026-12-21T14:45:00Z",
+      "MatchStatus": 1,
+      "TimeDefined": true,
+      "Home": {
+        "IdTeam": "e8vx5q2foz1r1ytu2mgbfj0m",
+        "TeamName": [
+          {
+            "Locale": "ar-sa",
+            "Description": "الرياض"
+          }
+        ],
+        "ShortClubName": "Riyadh"
+      },
+      "Away": {
+        "IdTeam": "1943992",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "الهلال"
+          }
+        ],
+        "ShortClubName": "Hilal"
+      }
+    },
+    {
+      "IdCompetition": "2000000060",
+      "IdMatch": "a6ua7c7xcxbn1158uz5b4e978",
+      "Date": "2027-01-01T00:00:00Z",
+      "MatchStatus": 1,
+      "TimeDefined": false,
+      "Home": {
+        "IdTeam": "2oqxl0huqwx95a7qm306l9kw9",
+        "TeamName": [
+          {
+            "Locale": "ar-sa",
+            "Description": "تموشنت"
+          }
+        ],
+        "ShortClubName": "Témouchent"
+      },
+      "Away": {
+        "IdTeam": "3zlmduyj7rvsew1s6x2myjwzv",
+        "TeamName": [
+          {
+            "Locale": "ar-sa",
+            "Description": "بن عكنون"
+          }
+        ],
+        "ShortClubName": "Ben Aknoun"
+      }
+    },
+    {
+      "IdCompetition": "2000000091",
+      "IdMatch": "8tmiew1qkyamj99k36x6qjor8",
+      "Date": "2026-12-18T13:00:00Z",
+      "MatchStatus": 0,
+      "TimeDefined": true,
+      "Home": {
+        "IdTeam": "7w4300dn2tnd0eqmbtk531tkx",
+        "TeamName": [
+          {
+            "Locale": "en-gb",
+            "Description": "Al Khaleej"
+          }
+        ],
+        "ShortClubName": "Khaleej"
+      },
+      "Away": {
+        "IdTeam": "1hniuecfgc6l9mcsermgg4fed",
+        "TeamName": [
+          {
+            "Locale": "en-gb",
+            "Description": "Diriyah Club"
+          }
+        ],
+        "ShortClubName": "Diriyah"
+      }
+    },
+    {
+      "IdCompetition": "2000001041",
+      "IdMatch": "sample-before-the-draw",
+      "Date": "2026-12-10T20:00:00Z",
+      "MatchStatus": 1,
+      "TimeDefined": true,
+      "Home": null,
+      "Away": {
+        "IdTeam": "sample-roma",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "Roma"
+          }
+        ],
+        "ShortClubName": "Roma"
+      }
+    },
+    {
+      "IdCompetition": "2000001032",
+      "IdMatch": "sample-names-only",
+      "Date": "2026-12-08T20:00:00Z",
+      "MatchStatus": 1,
+      "TimeDefined": true,
+      "Home": {
+        "IdTeam": "sample-paris",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "باريس سان جيرمان"
+          }
+        ],
+        "ShortClubName": "Paris SG"
+      },
+      "Away": {
+        "IdTeam": "sample-somewhere",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "سموير يونايتد"
+          }
+        ],
+        "ShortClubName": "Somewhere"
+      }
+    },
+    {
+      "IdCompetition": "sample-not-listed",
+      "IdMatch": "sample-other-competition",
+      "Date": "2026-12-06T15:00:00Z",
+      "MatchStatus": 1,
+      "TimeDefined": true,
+      "Home": {
+        "IdTeam": "sample-a",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "Somewhere Else"
+          }
+        ],
+        "ShortClubName": "Else"
+      },
+      "Away": {
+        "IdTeam": "sample-b",
+        "TeamName": [
+          {
+            "Locale": "ar-SA",
+            "Description": "Nowhere"
+          }
+        ],
+        "ShortClubName": "Nowhere"
+      }
+    }
+  ]
+}
