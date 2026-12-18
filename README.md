@@ -27,8 +27,9 @@ show first. The file says nothing about channels: no service can know what a pla
 
 ## Which matches
 
-Every match of the next 7 days in the competitions listed at the top of `matches.main.kts`. Add or
-remove a line there to change the list. They come from two places.
+Every match of the next 7 days in the competitions listed at the top of `matches.main.kts`, and of the
+next 2 days in those of its third list. Add or remove a line there to change the lists. They come from
+three places.
 
 **football-data.org**, on its free plan: Premier League, LaLiga, Serie A, Ligue 1, Bundesliga,
 Eredivisie, Liga Portugal, Champions League. An id of the file starts with `fd-`.
@@ -41,14 +42,18 @@ can change or close without notice. What it gives, as checked in December 2026:
 |---|---|
 | Kept up to date | Saudi Pro League, Liga Profesional Argentina, MLS, Europa League, Conference League, Copa Libertadores, Copa Sudamericana, AFC Champions League Elite, Nations League, Coupe de France, and the leagues of Tunisia, Morocco, Algeria, Libya and Egypt |
 | Complete the last time they were played | World Cup and its qualifiers, Euro, Africa Cup of Nations, Copa América, Asian Cup, FIFA Club World Cup |
-| Listed, but with nothing to show today | Süper Lig and Coppa Italia: the calendar has their match days and no kick-off time, and a match without a time is left out. FA Cup and DFB-Pokal: this season's rounds are not in it yet; last season's were, from the third and the second round on |
 
 The calendar names every team in English, French, Spanish and Arabic, which is why it is also asked
-about the competitions of football-data.org: for the names only.
+about the competitions of the other two sources, where it has them: for the names only.
 
-**No source yet**: Copa del Rey, CAF Champions League, CAF Confederation Cup, African Nations
-Championship, and the cups of Tunisia, Morocco, Algeria, Libya and Egypt. The calendar does not keep
-them, and football-data.org has the Copa del Rey on a paid plan only and the others not at all.
+**API-Football** (`v3.football.api-sports.io`), on its free plan, for what the calendar has no kick-off
+times for, or does not keep at all: Süper Lig, FA Cup, Copa del Rey, Coppa Italia, DFB-Pokal, CAF
+Champions League, CAF Confederation Cup, African Nations Championship, and the cups of Tunisia,
+Morocco, Algeria and Egypt. An id starts with `af-`. That plan answers for yesterday, today and
+tomorrow only, so these matches are listed two days ahead, not a week; it allows 100 requests a day,
+and the job makes 6. A paid plan answers for a whole season.
+
+**No source yet**: the Libyan Cup. None of the three has it.
 
 ## Set it up
 
@@ -56,9 +61,11 @@ them, and football-data.org has the Copa del Rey on a paid plan only and the oth
 2. In this repository: Settings, Secrets and variables, Actions, New repository secret. Name it
    `FOOTBALL_DATA_TOKEN` and paste the token. Never write the token in a file: their terms forbid it,
    and anyone could use it.
-3. Actions, Daily matches, Run workflow. It writes `matches.json` and commits it. After that it runs
+3. The same for API-Football: an account at dashboard.api-football.com, free plan, and its key as the
+   secret `API_FOOTBALL_KEY`.
+4. Actions, Daily matches, Run workflow. It writes `matches.json` and commits it. After that it runs
    by itself three times a day.
-4. The file is served at `https://raw.githubusercontent.com/OWNER/REPOSITORY/main/matches.json`. Give
+5. The file is served at `https://raw.githubusercontent.com/OWNER/REPOSITORY/main/matches.json`. Give
    that address to the app: `matchesUrl=…` in the app's `gradle.properties`.
 
 GitHub turns a schedule off when a public repository sees no activity for 60 days; turn it on again
@@ -67,7 +74,7 @@ under Actions.
 ## When a source fails
 
 The file keeps the matches that source gave the last time, where they are still to come, beside the
-fresh ones of the other source. The job then ends as failed, so that GitHub sends its e-mail; its log
+fresh ones of the other sources. The job then ends as failed, so that GitHub sends its e-mail; its log
 says which source failed and why.
 
 ## Team names
@@ -83,14 +90,15 @@ of another country carries too, as "Al Ittihad": the calendar's clubs are looked
 ## Try it without a token
 
 ```
-kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json | diff - sample.expected.json
+kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json sample.af.json | diff - sample.expected.json
 ```
 
-`sample.json` is a saved answer in the shape football-data.org gives; the `sample.fifa` files are
-answers of the calendar in three languages, the English one first. The job runs this check before
+`sample.json` is a saved answer in the shape football-data.org gives, and `sample.af.json` one in the
+shape of API-Football; the `sample.fifa` files are answers of the calendar in three languages, the
+English one first. The job runs this check before
 every fetch, so a mistake in the script or in `teams.json` stops it before the file is replaced.
 After a change that is meant to alter the result, write the expected file again:
 
 ```
-kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json > sample.expected.json
+kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json sample.af.json > sample.expected.json
 ```

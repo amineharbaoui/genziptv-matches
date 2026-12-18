@@ -22,15 +22,16 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Check the script on saved answers
-        run: kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json | diff - sample.expected.json
+        run: kotlinc -script matches.main.kts sample.json sample.fifa.en.json sample.fifa.fr.json sample.fifa.ar.json sample.af.json | diff - sample.expected.json
 
       - name: Fetch the coming week
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: kotlinc -script matches.main.kts
 
       - name: Publish
-        # Also when one source failed: the file then holds its matches of the last run beside the fresh ones of the other.
+        # Also when one source failed: the file then holds its matches of the last run beside the fresh ones of the others.
         if: always()
         run: |
           git config user.name "github-actions[bot]"

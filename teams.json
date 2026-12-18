@@ -132,7 +132,7 @@
   ["Sabah", "Sabah FK"],
   ["Viking", "Viking FK", "Viking Stavanger", "فايكنغ"],
   ["Slovan Bratislava", "Sl. Bratislava", "Slovan", "سلوفان براتيسلافا"],
-  ["Espérance de Tunis", "Espérance de Tunisie", "Esperance", "Taraji", "الترجي"],
+  ["Espérance de Tunis", "Espérance de Tunisie", "ES Tunis", "Esperance", "Taraji", "الترجي"],
   ["CS Sfaxien", "Sfaxien", "الصفاقسي"],
   ["Al Ahly", "Ahly", "الأهلي"],
   ["Al Masry", "المصري"],
@@ -149,5 +149,16 @@
   ["Union Saint-Gilloise", "Union SG", "Royale Union Saint-Gilloise", "Union St. Gilloise", "أونيون سان جيلواز"],
   ["Pafos", "Paphos", "بافوس"],
   ["Vancouver Whitecaps", "Vancouver", "Whitecaps"],
-  ["Estrela Amadora", "Estrela da Amadora", "CF Estrela da Amadora", "Amadora", "إستريلا أمادورا"]
+  ["Estrela Amadora", "Estrela da Amadora", "CF Estrela da Amadora", "Amadora", "إستريلا أمادورا"],
+  ["Petro de Luanda", "Petro Luanda", "Petro Atlético", "Atlético Petróleos", "Petróleos de Luanda", "بترو أتلتيكو"],
+  ["RS Berkane", "Renaissance Berkane", "Renaissance de Berkane", "Berkane", "نهضة بركان"],
+  ["Maghreb Fès", "Maghreb de Fès", "MAS Fès", "Maghreb Fez", "المغرب الفاسي"],
+  ["Simba", "Simba SC", "سيمبا"],
+  ["Horoya", "Horoya AC", "حوريا"],
+  ["Young Africans", "Yanga", "يانغ أفريكانز"],
+  ["Al Hilal Omdurman", "Hilal Omdurman", "Al Hilal SC Omdurman", "الهلال السوداني"],
+  ["Maniema Union", "AS Maniema Union", "مانييما يونيون"],
+  ["Primeiro de Agosto", "1º de Agosto", "1 de Agosto", "بريميرو دي أغوستو"],
+  ["Kasımpaşa", "Kasimpasa", "قاسم باشا"],
+  ["Gençlerbirliği", "Genclerbirligi"]
 ]

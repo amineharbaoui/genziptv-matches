@@ -3,7 +3,8 @@
 // Writes matches.json: the coming week's matches of the competitions listed below, each team under every
 // name a TV guide may give it. The app reads this file to look for the channels that show each match.
 //
-//   FOOTBALL_DATA_TOKEN=… kotlinc -script matches.main.kts               fetch the coming week, write matches.json
+//   FOOTBALL_DATA_TOKEN=… API_FOOTBALL_KEY=… kotlinc -script matches.main.kts
+//                                                                        fetch the coming week, write matches.json
 //   kotlinc -script matches.main.kts sample.json sample.fifa.en.json …   the same from saved answers, to the screen;
 //                                                                        the calendar's English answer before its others
 //
@@ -48,7 +49,6 @@ val footballData =
 val fifa =
   mapOf(
     "2000000091" to "Saudi Pro League",
-    "482ofyysbdbeoxauk19yg7tdt" to "Süper Lig",
     "2000000128" to "Liga Profesional Argentina",
     "2000000103" to "MLS",
     "2000001041" to "Europa League",
@@ -64,9 +64,6 @@ val fifa =
     "400132623" to "Africa Cup of Nations",
     "400125862" to "Copa América",
     "400132628" to "Asian Cup",
-    "2hj3286pqov1g1g59k2t2qcgm" to "FA Cup",
-    "6694fff47wqxl10lrd9tb91f8" to "Coppa Italia",
-    "486rhdgz7yc0sygziht7hje65" to "DFB-Pokal",
     "3n9mk5b2mxmq831wfmv6pu86i" to "Coupe de France",
     "f4jc2cc5nq7flaoptpi5ua4k4" to "Tunisian Ligue 1",
     "1eruend45vd20g9hbrpiggs5u" to "Botola Pro",
@@ -76,10 +73,33 @@ val fifa =
   )
 
 /**
- * The competitions of football-data.org in FIFA's calendar. It is asked about them only for what it calls their
- * teams in the four languages: their matches are football-data.org's.
+ * The competitions the calendar has no kick-off times for, or none at all, by their id in API-Football. Its free
+ * plan answers for yesterday, today and tomorrow only: these are listed two days ahead, not a week. An id is
+ * found at https://v3.football.api-sports.io/leagues?search=…
  */
-val namesOnly = listOf("2000000000", "2000000037", "2000000026", "2000000018", "2000000019", "2000000022", "2000000033", "2000001032")
+val apiFootball =
+  mapOf(
+    203 to "Süper Lig",
+    45 to "FA Cup",
+    143 to "Copa del Rey",
+    137 to "Coppa Italia",
+    81 to "DFB-Pokal",
+    12 to "CAF Champions League",
+    20 to "CAF Confederation Cup",
+    19 to "African Nations Championship",
+    511 to "Tunisian Cup",
+    822 to "Moroccan Throne Cup",
+    514 to "Algerian Cup",
+    714 to "Egypt Cup",
+  )
+
+/**
+ * The competitions of the other two sources in FIFA's calendar, where it has them. It is asked about them only
+ * for what it calls their teams in the four languages: their matches are the other source's. The last four are
+ * the Süper Lig, the FA Cup, the Coppa Italia and the DFB-Pokal.
+ */
+val namesOnly =
+  listOf("2000000000", "2000000037", "2000000026", "2000000018", "2000000019", "2000000022", "2000000033", "2000001032", "482ofyysbdbeoxauk19yg7tdt", "2hj3286pqov1g1g59k2t2qcgm", "6694fff47wqxl10lrd9tb91f8", "486rhdgz7yc0sygziht7hje65")
 
 /** The languages FIFA's calendar is asked in. English comes first: it gives the name to show. */
 val languages = listOf("en", "fr", "es", "ar")
@@ -92,6 +112,9 @@ val coming = setOf("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED")
 
 /** The same in FIFA's calendar: to be played, being played, and about to start with the line-ups out. */
 val comingFifa = setOf(1, 3, 12)
+
+/** The same in API-Football: to be played, and every state of a match that is on. "TBD" is a match with no time yet. */
+val comingApiFootball = setOf("NS", "1H", "HT", "2H", "ET", "BT", "P", "INT", "LIVE")
 
 /** What the terms of football-data.org ask to be shown wherever the data is. */
 val source = "Football data provided by the Football-Data.org API"
@@ -223,16 +246,17 @@ fun fifaMatches(): List<JsonObject> {
 
 val unnamed = sortedSetOf<String>()
 
-/** Every name of a team, or null while the team is not known yet, as before a draw. */
+/** Every name of a team, or null while the team is not known yet, as before a draw. API-Football gives no short name. */
 fun names(team: JsonObject): List<String>? {
   val name = team.text("name") ?: return null
   val short = team.text("shortName")
-  val keys = listOfNotNull(name, bare(name), short).map(::fold)
+  val keys = listOfNotNull(name, short, ending(name), bare(name)).map(::fold).distinct()
   // The names teams.json has, then those the calendar has: in the four languages, for a club of any country.
   val known = keys.firstNotNullOfOrNull { groups[it] }.orEmpty() + keys.firstNotNullOfOrNull { learned[it] }.orEmpty()
   // A club that neither has is still found under its English names.
   if (known.isEmpty()) unnamed += name
-  return names(known, short ?: bare(name).ifEmpty { name }, listOf(name))
+  // A club that is known needs no guess at its short form: "ES Tunis" is not "Tunis".
+  return names(known, short ?: ending(name), if (known.isEmpty()) listOf(name) else emptyList())
 }
 
 fun footballDataMatches(answer: String): List<JsonObject> =
@@ -248,6 +272,28 @@ fun footballDataMatches(answer: String): List<JsonObject> =
       .onFailure { skipped++ }
       .getOrNull()
   }
+
+// API-Football
+
+fun apiFootballMatches(answer: String): List<JsonObject> {
+  val body = JsonParser.parseString(answer).asJsonObject
+  // It answers 200 to a request it refuses, and says why in "errors": an empty list when all is well.
+  body["errors"]?.takeIf { it.isJsonObject && it.asJsonObject.size() > 0 }?.let { error("API-Football refused: $it") }
+  return body.getAsJsonArray("response").mapNotNull { element ->
+    val match = element.asJsonObject
+    val competition = runCatching { apiFootball[match.getAsJsonObject("league")["id"].asInt] }.getOrNull() ?: return@mapNotNull null
+    val fixture = match.getAsJsonObject("fixture")
+    val status = runCatching { fixture.getAsJsonObject("status")["short"].asString }.getOrNull()
+    if (status == "TBD") skipped++
+    if (status !in comingApiFootball) return@mapNotNull null
+    runCatching {
+        val teams = match.getAsJsonObject("teams")
+        entry("af-${fixture["id"].asLong}", fixture["timestamp"].asLong, competition, names(teams.getAsJsonObject("home"))!!, names(teams.getAsJsonObject("away"))!!)
+      }
+      .onFailure { skipped++ }
+      .getOrNull()
+  }
+}
 
 // Fetching
 
@@ -279,8 +325,8 @@ val matches: List<JsonObject> =
   if (saved.isNotEmpty()) {
     val (calendar, other) = saved.map { File(it).readText() }.partition { JsonParser.parseString(it).asJsonObject.has("Results") }
     calendar.forEach(::read)
-    // The calendar first: football-data.org's clubs take the names it has for them.
-    fifaMatches() + other.flatMap(::footballDataMatches)
+    // The calendar first: the clubs of the other two take the names it has for them.
+    fifaMatches() + other.flatMap { if (JsonParser.parseString(it).asJsonObject.has("response")) apiFootballMatches(it) else footballDataMatches(it) }
   } else {
     val now = Instant.now()
     val today = LocalDate.now(ZoneOffset.UTC)
@@ -310,7 +356,17 @@ val matches: List<JsonObject> =
           failed += "football-data.org: ${it.message}"
           kept("fd-", now.epochSecond)
         }
-    fromFifa + fromFootballData
+    val fromApiFootball =
+      runCatching {
+          val key = System.getenv("API_FOOTBALL_KEY")?.takeIf { it.isNotBlank() } ?: error("API_FOOTBALL_KEY is not set")
+          // One request for each day asked about, of the 100 a day its free plan allows.
+          listOf(today, today.plusDays(1)).flatMap { apiFootballMatches(get("https://v3.football.api-sports.io/fixtures?date=$it", "x-apisports-key", key)) }
+        }
+        .getOrElse {
+          failed += "API-Football: ${it.message}"
+          kept("af-", now.epochSecond)
+        }
+    fromFifa + fromFootballData + fromApiFootball
   }
 
 val sorted = matches.sortedBy { it["kickoff"].asLong }

@@ -84,6 +84,38 @@
       ]
     },
     {
+      "id": "af-9002",
+      "kickoff": 1797696000,
+      "competition": "CAF Confederation Cup",
+      "home": [
+        "Nowhere Rovers"
+      ],
+      "away": [
+        "ES Elsewhere",
+        "Elsewhere"
+      ]
+    },
+    {
+      "id": "af-9001",
+      "kickoff": 1797706800,
+      "competition": "CAF Champions League",
+      "home": [
+        "Espérance de Tunis",
+        "ES Tunis",
+        "Esperance",
+        "Taraji",
+        "الترجي"
+      ],
+      "away": [
+        "Petro de Luanda",
+        "Petro Luanda",
+        "Petro Atlético",
+        "Atlético Petróleos",
+        "Petróleos de Luanda",
+        "بترو أتلتيكو"
+      ]
+    },
+    {
       "id": "ff-89wyi4t2hcthu55n02uafetxw",
       "kickoff": 1797864300,
       "competition": "Saudi Pro League",

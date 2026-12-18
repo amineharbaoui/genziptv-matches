@@ -1,0 +1,33 @@
+{
+  "get": "fixtures",
+  "parameters": { "date": "2026-12-19" },
+  "errors": [],
+  "results": 5,
+  "response": [
+    {
+      "fixture": { "id": 9001, "date": "2026-12-19T19:00:00+00:00", "timestamp": 1797706800, "status": { "long": "Not Started", "short": "NS" } },
+      "league": { "id": 12, "name": "CAF Champions League", "country": "World", "season": 2026 },
+      "teams": { "home": { "id": 1, "name": "ES Tunis" }, "away": { "id": 2, "name": "Petro de Luanda" } }
+    },
+    {
+      "fixture": { "id": 9002, "date": "2026-12-19T16:00:00+00:00", "timestamp": 1797696000, "status": { "long": "Halftime", "short": "HT" } },
+      "league": { "id": 20, "name": "CAF Confederation Cup", "country": "World", "season": 2026 },
+      "teams": { "home": { "id": 3, "name": "Nowhere Rovers FC" }, "away": { "id": 4, "name": "ES Elsewhere" } }
+    },
+    {
+      "fixture": { "id": 9003, "date": "2026-12-19T12:00:00+00:00", "timestamp": 1797681600, "status": { "long": "Match Finished", "short": "FT" } },
+      "league": { "id": 143, "name": "Copa del Rey", "country": "Spain", "season": 2026 },
+      "teams": { "home": { "id": 5, "name": "Granada CF" }, "away": { "id": 6, "name": "Athletic Club" } }
+    },
+    {
+      "fixture": { "id": 9004, "date": "2026-12-19T00:00:00+00:00", "timestamp": 1797638400, "status": { "long": "Time To Be Defined", "short": "TBD" } },
+      "league": { "id": 203, "name": "Süper Lig", "country": "Turkey", "season": 2026 },
+      "teams": { "home": { "id": 7, "name": "Galatasaray" }, "away": { "id": 8, "name": "Alanyaspor" } }
+    },
+    {
+      "fixture": { "id": 9005, "date": "2026-12-19T08:30:00+00:00", "timestamp": 1797669000, "status": { "long": "Not Started", "short": "NS" } },
+      "league": { "id": 274, "name": "Liga 1", "country": "Indonesia", "season": 2026 },
+      "teams": { "home": { "id": 9, "name": "Persik Kediri" }, "away": { "id": 10, "name": "Java United" } }
+    }
+  ]
+}
