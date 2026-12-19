@@ -2,151 +2,6 @@
   "source": "Football data provided by the Football-Data.org API",
   "matches": [
     {
-      "id": "fd-565894",
-      "kickoff": 1797622200,
-      "competition": "Bundesliga",
-      "home": [
-        "Bayern Munich",
-        "Bayern",
-        "بايرن"
-      ],
-      "away": [
-        "Werder Bremen",
-        "Werder",
-        "Bremen",
-        "Brême",
-        "فيردر بريمن"
-      ]
-    },
-    {
-      "id": "ff-cv1rmycjugmzl845qa3nlcufo",
-      "kickoff": 1797623100,
-      "competition": "Coupe de France",
-      "home": [
-        "Aviron Bayonnais",
-        "Bayonne",
-        "بايون"
-      ],
-      "away": [
-        "Angers",
-        "أنجيه"
-      ]
-    },
-    {
-      "id": "ff-9kxyemnv9gzlnaihke9oafims",
-      "kickoff": 1797623100,
-      "competition": "Coupe de France",
-      "home": [
-        "Clermont Foot",
-        "Clermont",
-        "كليرمون"
-      ],
-      "away": [
-        "Red Star",
-        "ريد ستار"
-      ]
-    },
-    {
-      "id": "ff-57evc9h0kekcngnfvplkq9wd0",
-      "kickoff": 1797623100,
-      "competition": "Coupe de France",
-      "home": [
-        "Oberlauterbach",
-        "USOE",
-        "أوبرلاوتيرباتش"
-      ],
-      "away": [
-        "Strasbourg",
-        "Estrasburgo",
-        "ستراسبورغ"
-      ]
-    },
-    {
-      "id": "ff-2s97sg7uxv9rk3gzdvnr1gdn8",
-      "kickoff": 1797623100,
-      "competition": "Coupe de France",
-      "home": [
-        "Stade Bordelais",
-        "Std. Bordelais",
-        "ستاد بورديليه"
-      ],
-      "away": [
-        "Lorient",
-        "لوريان"
-      ]
-    },
-    {
-      "id": "ff-1aiyiwqw366frzqzcya2jpvdg",
-      "kickoff": 1797623100,
-      "competition": "Coupe de France",
-      "home": [
-        "Versailles",
-        "فيرساي"
-      ],
-      "away": [
-        "Nantes",
-        "نانت"
-      ]
-    },
-    {
-      "id": "fd-558486",
-      "kickoff": 1797623100,
-      "competition": "Serie A",
-      "home": [
-        "Lecce",
-        "ليتشي"
-      ],
-      "away": [
-        "Inter",
-        "Internazionale",
-        "إنتر"
-      ]
-    },
-    {
-      "id": "ff-87bapynbd9mi330iqxvwf2bkk",
-      "kickoff": 1797624000,
-      "competition": "Coupe de France",
-      "home": [
-        "Pontarlier",
-        "بونتارلييه"
-      ],
-      "away": [
-        "AS Saint-Etienne",
-        "Saint-Etienne",
-        "St Étienne",
-        "سانت إيتيان"
-      ]
-    },
-    {
-      "id": "ff-8vsyab9knxhroubvqptskxzis",
-      "kickoff": 1797624000,
-      "competition": "Botola Pro",
-      "home": [
-        "FUS Rabat",
-        "الفتح"
-      ],
-      "away": [
-        "DH El Jadida",
-        "El Jadida",
-        "الدفاع الحسني الجديدي"
-      ]
-    },
-    {
-      "id": "ff-4z4tbprcg6nwlna3q6tnnlfro",
-      "kickoff": 1797645600,
-      "competition": "MLS",
-      "home": [
-        "Vancouver Whitecaps",
-        "Vancouver",
-        "Whitecaps",
-        "وايت كابس"
-      ],
-      "away": [
-        "New England",
-        "نيو إنجلاند"
-      ]
-    },
-    {
       "id": "af-1584508",
       "kickoff": 1797676200,
       "competition": "Süper Lig",
@@ -390,8 +245,7 @@
       "home": [
         "Mainz",
         "Mayence",
-        "ماينز",
-        "ماينتس"
+        "ماينز"
       ],
       "away": [
         "Köln",
@@ -407,17 +261,15 @@
       "competition": "Bundesliga",
       "home": [
         "Elversberg",
-        "إلفرسبرغ",
-        "إيلفيرسبيرغ"
+        "إلفرسبرغ"
       ],
       "away": [
         "Hamburg",
+        "Hamburger SV",
         "HSV",
         "Hambourg",
         "Hamburgo",
-        "هامبورغ",
-        "Hamburger",
-        "هامبورج"
+        "هامبورغ"
       ]
     },
     {
@@ -427,9 +279,7 @@
       "home": [
         "Augsburg",
         "Augsbourg",
-        "أوغسبورغ",
-        "Augsburgo",
-        "أوجسبورج"
+        "أوغسبورغ"
       ],
       "away": [
         "Paderborn",
@@ -443,8 +293,7 @@
       "home": [
         "Bayer Leverkusen",
         "Leverkusen",
-        "ليفركوزن",
-        "Bayer"
+        "ليفركوزن"
       ],
       "away": [
         "Eintracht Frankfurt",
@@ -464,20 +313,6 @@
       ],
       "away": [
         "Assabah"
-      ]
-    },
-    {
-      "id": "fd-560698",
-      "kickoff": 1797692400,
-      "competition": "Premier League",
-      "home": [
-        "Bournemouth",
-        "بورنموث"
-      ],
-      "away": [
-        "Coventry City",
-        "Coventry",
-        "كوفنتري"
       ]
     },
     {
@@ -508,6 +343,20 @@
       "away": [
         "Fulham",
         "فولهام"
+      ]
+    },
+    {
+      "id": "fd-560698",
+      "kickoff": 1797692400,
+      "competition": "Premier League",
+      "home": [
+        "Bournemouth",
+        "بورنموث"
+      ],
+      "away": [
+        "Coventry City",
+        "Coventry",
+        "كوفنتري"
       ]
     },
     {
@@ -608,19 +457,6 @@
       ]
     },
     {
-      "id": "af-1647734",
-      "kickoff": 1797696000,
-      "competition": "CAF Confederation Cup",
-      "home": [
-        "Durban City"
-      ],
-      "away": [
-        "Al Ahli Tripoli",
-        "Ahli Tripoli",
-        "أهلي طرابلس"
-      ]
-    },
-    {
       "id": "af-1647736",
       "kickoff": 1797696000,
       "competition": "CAF Confederation Cup",
@@ -718,19 +554,6 @@
       ]
     },
     {
-      "id": "fd-564792",
-      "kickoff": 1797701400,
-      "competition": "LaLiga",
-      "home": [
-        "Osasuna",
-        "أوساسونا"
-      ],
-      "away": [
-        "Villarreal",
-        "فياريال"
-      ]
-    },
-    {
       "id": "fd-560700",
       "kickoff": 1797701400,
       "competition": "Premier League",
@@ -742,6 +565,19 @@
         "Tottenham",
         "Spurs",
         "توتنهام"
+      ]
+    },
+    {
+      "id": "fd-564792",
+      "kickoff": 1797701400,
+      "competition": "LaLiga",
+      "home": [
+        "Osasuna",
+        "أوساسونا"
+      ],
+      "away": [
+        "Villarreal",
+        "فياريال"
       ]
     },
     {
@@ -821,6 +657,19 @@
       ]
     },
     {
+      "id": "af-1647734",
+      "kickoff": 1797706800,
+      "competition": "CAF Confederation Cup",
+      "home": [
+        "Durban City"
+      ],
+      "away": [
+        "Al Ahli Tripoli",
+        "Ahli Tripoli",
+        "أهلي طرابلس"
+      ]
+    },
+    {
       "id": "af-1647735",
       "kickoff": 1797706800,
       "competition": "CAF Confederation Cup",
@@ -865,21 +714,6 @@
       ]
     },
     {
-      "id": "fd-558799",
-      "kickoff": 1797710400,
-      "competition": "Eredivisie",
-      "home": [
-        "FC Utrecht",
-        "Utrecht",
-        "أوتريخت"
-      ],
-      "away": [
-        "sc Heerenveen",
-        "Heerenveen",
-        "هيرنفين"
-      ]
-    },
-    {
       "id": "fd-564793",
       "kickoff": 1797710400,
       "competition": "LaLiga",
@@ -895,6 +729,21 @@
       ]
     },
     {
+      "id": "fd-558799",
+      "kickoff": 1797710400,
+      "competition": "Eredivisie",
+      "home": [
+        "FC Utrecht",
+        "Utrecht",
+        "أوتريخت"
+      ],
+      "away": [
+        "sc Heerenveen",
+        "Heerenveen",
+        "هيرنفين"
+      ]
+    },
+    {
       "id": "fd-567391",
       "kickoff": 1797712200,
       "competition": "Liga Portugal",
@@ -906,6 +755,18 @@
       "away": [
         "Casa Pia",
         "كازا بيا"
+      ]
+    },
+    {
+      "id": "af-1584506",
+      "kickoff": 1797762600,
+      "competition": "Süper Lig",
+      "home": [
+        "Gençlerbirliği S.K."
+      ],
+      "away": [
+        "Çorum",
+        "تشوروم"
       ]
     },
     {
@@ -1014,6 +875,19 @@
         "ملقة",
         "مالاغا",
         "ملقا"
+      ]
+    },
+    {
+      "id": "af-1584509",
+      "kickoff": 1797771600,
+      "competition": "Süper Lig",
+      "home": [
+        "Samsunspor",
+        "سامسون سبور"
+      ],
+      "away": [
+        "Gaziantep",
+        "غازي عنتاب"
       ]
     },
     {
@@ -1133,18 +1007,33 @@
       ]
     },
     {
-      "id": "fd-560693",
+      "id": "fd-560694",
       "kickoff": 1797775200,
       "competition": "Premier League",
       "home": [
-        "Brighton",
-        "برايتون"
+        "Nottingham Forest",
+        "Nottingham",
+        "نوتنغهام",
+        "نوتينغهام",
+        "نوتنجهام",
+        "Forest"
       ],
       "away": [
-        "Ipswich Town",
-        "Ipswich",
-        "إيبسويتش",
-        "إبسويتش تاون"
+        "Everton",
+        "إيفرتون"
+      ]
+    },
+    {
+      "id": "fd-558487",
+      "kickoff": 1797775200,
+      "competition": "Serie A",
+      "home": [
+        "Torino",
+        "تورينو"
+      ],
+      "away": [
+        "Cagliari",
+        "كالياري"
       ]
     },
     {
@@ -1178,33 +1067,18 @@
       ]
     },
     {
-      "id": "fd-560694",
+      "id": "fd-560693",
       "kickoff": 1797775200,
       "competition": "Premier League",
       "home": [
-        "Nottingham Forest",
-        "Nottingham",
-        "نوتنغهام",
-        "نوتينغهام",
-        "نوتنجهام",
-        "Forest"
+        "Brighton",
+        "برايتون"
       ],
       "away": [
-        "Everton",
-        "إيفرتون"
-      ]
-    },
-    {
-      "id": "fd-558487",
-      "kickoff": 1797775200,
-      "competition": "Serie A",
-      "home": [
-        "Torino",
-        "تورينو"
-      ],
-      "away": [
-        "Cagliari",
-        "كالياري"
+        "Ipswich Town",
+        "Ipswich",
+        "إيبسويتش",
+        "إبسويتش تاون"
       ]
     },
     {
@@ -1215,13 +1089,11 @@
         "Freiburg",
         "Fribourg",
         "Friburgo",
-        "فرايبورغ",
-        "فرايبورج"
+        "فرايبورغ"
       ],
       "away": [
         "Stuttgart",
-        "شتوتغارت",
-        "شتوتجارت"
+        "شتوتغارت"
       ]
     },
     {
@@ -1283,6 +1155,66 @@
         "CODM Meknès",
         "CODM",
         "المكناسي"
+      ]
+    },
+    {
+      "id": "af-1584504",
+      "kickoff": 1797782400,
+      "competition": "Süper Lig",
+      "home": [
+        "Beşiktaş",
+        "بشيكتاش"
+      ],
+      "away": [
+        "Rizespor"
+      ]
+    },
+    {
+      "id": "af-1647689",
+      "kickoff": 1797782400,
+      "competition": "CAF Champions League",
+      "home": [
+        "Colombe"
+      ],
+      "away": [
+        "Orlando Pirates"
+      ]
+    },
+    {
+      "id": "af-1647693",
+      "kickoff": 1797782400,
+      "competition": "CAF Champions League",
+      "home": [
+        "Wiliete"
+      ],
+      "away": [
+        "Nouadhibou"
+      ]
+    },
+    {
+      "id": "af-1647733",
+      "kickoff": 1797782400,
+      "competition": "CAF Confederation Cup",
+      "home": [
+        "Al Ahly",
+        "Ahly",
+        "الأهلي"
+      ],
+      "away": [
+        "Raja Casablanca",
+        "Raja",
+        "الرجاء"
+      ]
+    },
+    {
+      "id": "af-1647737",
+      "kickoff": 1797782400,
+      "competition": "CAF Confederation Cup",
+      "home": [
+        "Réal Bamako"
+      ],
+      "away": [
+        "Black Bulls Maputo"
       ]
     },
     {
@@ -1367,6 +1299,19 @@
       ]
     },
     {
+      "id": "fd-565900",
+      "kickoff": 1797784200,
+      "competition": "Bundesliga",
+      "home": [
+        "Union Berlin",
+        "يونيون برلين"
+      ],
+      "away": [
+        "Hoffenheim",
+        "هوفنهايم"
+      ]
+    },
+    {
       "id": "fd-560699",
       "kickoff": 1797784200,
       "competition": "Premier League",
@@ -1380,19 +1325,6 @@
         "Man Utd",
         "مانشستر يونايتد",
         "مان يونايتد"
-      ]
-    },
-    {
-      "id": "fd-565900",
-      "kickoff": 1797784200,
-      "competition": "Bundesliga",
-      "home": [
-        "Union Berlin",
-        "يونيون برلين"
-      ],
-      "away": [
-        "Hoffenheim",
-        "هوفنهايم"
       ]
     },
     {
@@ -1495,6 +1427,22 @@
         "PEC",
         "زفولي",
         "Zwolle"
+      ]
+    },
+    {
+      "id": "af-1647739",
+      "kickoff": 1797793200,
+      "competition": "CAF Confederation Cup",
+      "home": [
+        "USM Alger",
+        "اتحاد العاصمة",
+        "الاتحاد لمدينة الجزائر"
+      ],
+      "away": [
+        "CS Sfaxien",
+        "Sfaxien",
+        "الصفاقسي",
+        "Sfax"
       ]
     },
     {
@@ -2103,6 +2051,168 @@
       "away": [
         "FUS Rabat",
         "الفتح"
+      ]
+    },
+    {
+      "id": "ff-71eisyw10kbp5phqq2on3xxck",
+      "kickoff": 1798290000,
+      "competition": "Tunisian Ligue 1",
+      "home": [
+        "ES Zarzis",
+        "Zarzis",
+        "ESZ",
+        "الترجي الجرجيسي"
+      ],
+      "away": [
+        "Étoile du Sahel",
+        "Sahel",
+        "النجم الساحلي"
+      ]
+    },
+    {
+      "id": "ff-720g2ixwkls5tp159klpunac4",
+      "kickoff": 1798290000,
+      "competition": "Tunisian Ligue 1",
+      "home": [
+        "ES Hammam-Sousse",
+        "Hammam-Sousse",
+        "ESHS",
+        "حمام سوسة"
+      ],
+      "away": [
+        "Marsa",
+        "مستقبل المرسى"
+      ]
+    },
+    {
+      "id": "ff-71pjt4addmzq0b02p6c9f8vtg",
+      "kickoff": 1798290000,
+      "competition": "Tunisian Ligue 1",
+      "home": [
+        "US Ben Guerdane",
+        "Ben Guerdane",
+        "USBG",
+        "اتحاد بن قردان"
+      ],
+      "away": [
+        "Espérance de Tunis",
+        "Esperance",
+        "Taraji",
+        "الترجي",
+        "Tunis"
+      ]
+    },
+    {
+      "id": "ff-a5085zp0ztpriksblii262xw4",
+      "kickoff": 1798290000,
+      "competition": "Libyan Premier League",
+      "home": [
+        "Al-Afreky"
+      ],
+      "away": [
+        "Al Hilal",
+        "Hilal",
+        "الهلال"
+      ]
+    },
+    {
+      "id": "ff-a44sj6sf5y3e8w2n6jtn5wrv8",
+      "kickoff": 1798291800,
+      "competition": "Libyan Premier League",
+      "home": [
+        "Al-Khmes",
+        "Al-Khums"
+      ],
+      "away": [
+        "Al Malaab El Libby",
+        "Al Malaab"
+      ]
+    },
+    {
+      "id": "ff-a4f73ctlp2aq4kqqs2ab2prmc",
+      "kickoff": 1798291800,
+      "competition": "Libyan Premier League",
+      "home": [
+        "Al Bashaer Club",
+        "Al Bashaer"
+      ],
+      "away": [
+        "Al Shomooa"
+      ]
+    },
+    {
+      "id": "ff-8ycnimrffe80btbafv93941lg",
+      "kickoff": 1798300800,
+      "competition": "Botola Pro",
+      "home": [
+        "UTS Rabat",
+        "UTS",
+        "اتحاد تواركة"
+      ],
+      "away": [
+        "Renaissance Zemamra",
+        "RCA Zemamra",
+        "نهضة الزمامرة"
+      ]
+    },
+    {
+      "id": "ff-a65sjlc6zeq4860ft4gxbui38",
+      "kickoff": 1798300800,
+      "competition": "Libyan Premier League",
+      "home": [
+        "Benghazi Al Jadida",
+        "Al Jadida"
+      ],
+      "away": [
+        "Al Wefaq Ajdabiyah",
+        "Al Wefaq"
+      ]
+    },
+    {
+      "id": "ff-9mql4pp6m3za2f7xvti7tnf9w",
+      "kickoff": 1798304400,
+      "competition": "Algerian Ligue 1",
+      "home": [
+        "CR Belouizdad",
+        "Belouizdad",
+        "شباب بلوزداد"
+      ],
+      "away": [
+        "Olympique Akbou",
+        "Akbou",
+        "أولمبي أقبو"
+      ]
+    },
+    {
+      "id": "ff-8yml2ygm7dsiapl5m2kjf4sus",
+      "kickoff": 1798308000,
+      "competition": "Botola Pro",
+      "home": [
+        "Moghreb Tétouan",
+        "Moghreb Athletic de Tétouan",
+        "المغرب التطواني"
+      ],
+      "away": [
+        "FAR Rabat",
+        "الجيش الملكي"
+      ]
+    },
+    {
+      "id": "ff-8ywck5okd10crec09bnhtu51w",
+      "kickoff": 1798315200,
+      "competition": "Botola Pro",
+      "home": [
+        "CODM Meknès",
+        "CODM",
+        "المكناسي"
+      ],
+      "away": [
+        "Maghreb Fès",
+        "Maghreb de Fès",
+        "MAS Fès",
+        "Maghreb Fez",
+        "المغرب الفاسي",
+        "MAS Fèz"
       ]
     }
   ]
