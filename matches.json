@@ -2,391 +2,6 @@
   "source": "Football data provided by the Football-Data.org API",
   "matches": [
     {
-      "id": "ff-a023hldymo8lzo57l73b95st0",
-      "kickoff": 1797773400,
-      "competition": "Libyan Premier League",
-      "home": [
-        "Al Malaab El Libby",
-        "Al Malaab"
-      ],
-      "away": [
-        "Al Swihli",
-        "Asswehly",
-        "السويحلي"
-      ],
-      "awayLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/2000000781"
-    },
-    {
-      "id": "fd-565897",
-      "kickoff": 1797777000,
-      "competition": "Bundesliga",
-      "home": [
-        "Freiburg",
-        "Fribourg",
-        "Friburgo",
-        "فرايبورغ"
-      ],
-      "away": [
-        "Stuttgart",
-        "شتوتغارت"
-      ],
-      "homeLogo": "https://crests.football-data.org/17.png",
-      "awayLogo": "https://crests.football-data.org/10.png",
-      "competitionLogo": "https://crests.football-data.org/BL1.png"
-    },
-    {
-      "id": "fd-564794",
-      "kickoff": 1797779700,
-      "competition": "LaLiga",
-      "home": [
-        "Celta Vigo",
-        "Celta",
-        "سيلتا"
-      ],
-      "away": [
-        "Atlético Madrid",
-        "Atlético",
-        "Atleti",
-        "أتلتيكو"
-      ],
-      "homeLogo": "https://crests.football-data.org/558.png",
-      "awayLogo": "https://crests.football-data.org/78.png",
-      "competitionLogo": "https://crests.football-data.org/laliga.png"
-    },
-    {
-      "id": "fd-567390",
-      "kickoff": 1797780600,
-      "competition": "Liga Portugal",
-      "home": [
-        "CD Nacional",
-        "Nacional",
-        "ناسيونال"
-      ],
-      "away": [
-        "Moreirense",
-        "موريرنسي"
-      ],
-      "homeLogo": "https://crests.football-data.org/5529.png",
-      "awayLogo": "https://crests.football-data.org/583.png",
-      "competitionLogo": "https://crests.football-data.org/PPL.png"
-    },
-    {
-      "id": "fd-558796",
-      "kickoff": 1797781500,
-      "competition": "Eredivisie",
-      "home": [
-        "Go Ahead Eagles",
-        "GAE",
-        "جو أهيد إيجلز",
-        "Go Ahead"
-      ],
-      "away": [
-        "Ajax",
-        "أياكس"
-      ],
-      "homeLogo": "https://crests.football-data.org/718.png",
-      "awayLogo": "https://crests.football-data.org/678.png",
-      "competitionLogo": "https://crests.football-data.org/ED.png"
-    },
-    {
-      "id": "ff-8wfm1rescmmkhijox9utdfaxg",
-      "kickoff": 1797782400,
-      "competition": "Botola Pro",
-      "home": [
-        "HUS Agadir",
-        "HUSA",
-        "Hassania Agadir",
-        "حسنية أكادير"
-      ],
-      "away": [
-        "CODM Meknès",
-        "CODM",
-        "المكناسي"
-      ],
-      "homeLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/2147482818"
-    },
-    {
-      "id": "af-1584504",
-      "kickoff": 1797782400,
-      "competition": "Süper Lig",
-      "home": [
-        "Beşiktaş",
-        "بشيكتاش"
-      ],
-      "away": [
-        "Rizespor"
-      ]
-    },
-    {
-      "id": "af-1647689",
-      "kickoff": 1797782400,
-      "competition": "CAF Champions League",
-      "home": [
-        "Colombe"
-      ],
-      "away": [
-        "Orlando Pirates"
-      ]
-    },
-    {
-      "id": "af-1647693",
-      "kickoff": 1797782400,
-      "competition": "CAF Champions League",
-      "home": [
-        "Wiliete"
-      ],
-      "away": [
-        "Nouadhibou"
-      ]
-    },
-    {
-      "id": "af-1647733",
-      "kickoff": 1797782400,
-      "competition": "CAF Confederation Cup",
-      "home": [
-        "Al Ahly",
-        "Ahly",
-        "الأهلي"
-      ],
-      "away": [
-        "Raja Casablanca",
-        "Raja",
-        "الرجاء"
-      ]
-    },
-    {
-      "id": "af-1647737",
-      "kickoff": 1797782400,
-      "competition": "CAF Confederation Cup",
-      "home": [
-        "Réal Bamako"
-      ],
-      "away": [
-        "Black Bulls Maputo"
-      ]
-    },
-    {
-      "id": "ff-b95283l361wg55q2y95cj7tw4",
-      "kickoff": 1797784200,
-      "competition": "Coupe de France",
-      "home": [
-        "Marseille Endoume",
-        "Endoume",
-        "مرسيليا أندوم كاتالانس"
-      ],
-      "away": [
-        "Bourg-Péronnas",
-        "بورغ بيرونا"
-      ]
-    },
-    {
-      "id": "ff-c9hb7638d0fat9fbjpblngqok",
-      "kickoff": 1797784200,
-      "competition": "Coupe de France",
-      "home": [
-        "Riviera"
-      ],
-      "away": [
-        "Monaco",
-        "موناكو"
-      ],
-      "awayLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/30983"
-    },
-    {
-      "id": "ff-9irlw6md7uu3kxuh2l61loavo",
-      "kickoff": 1797784200,
-      "competition": "Coupe de France",
-      "home": [
-        "Pays de Saint-Omer",
-        "Saint-Omer",
-        "سانت أومير"
-      ],
-      "away": [
-        "Racing Besançon",
-        "Racing",
-        "Besançon",
-        "بيزانسون"
-      ]
-    },
-    {
-      "id": "ff-b2y2j7l7n3mwx6vc9jk4mk6xg",
-      "kickoff": 1797784200,
-      "competition": "Coupe de France",
-      "home": [
-        "Bressuire",
-        "بريسيور"
-      ],
-      "away": [
-        "Les Genêts d'Anglet",
-        "Anglet Genets",
-        "لى جينيه أنغليه"
-      ]
-    },
-    {
-      "id": "ff-4mu6fz2i79lg7oavse1fohkic",
-      "kickoff": 1797784200,
-      "competition": "Coupe de France",
-      "home": [
-        "Fleury",
-        "فلوري ميروجيس"
-      ],
-      "away": [
-        "Concarneau",
-        "كونكارنو"
-      ]
-    },
-    {
-      "id": "ff-a0muy7jknwl8i9xtlcrswz5ec",
-      "kickoff": 1797784200,
-      "competition": "Libyan Premier League",
-      "home": [
-        "Al Shomooa"
-      ],
-      "away": [
-        "Al-Khmes",
-        "Al-Khums"
-      ],
-      "awayLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/2000019671"
-    },
-    {
-      "id": "fd-565900",
-      "kickoff": 1797784200,
-      "competition": "Bundesliga",
-      "home": [
-        "Union Berlin",
-        "يونيون برلين"
-      ],
-      "away": [
-        "Hoffenheim",
-        "هوفنهايم"
-      ],
-      "homeLogo": "https://crests.football-data.org/28.png",
-      "awayLogo": "https://crests.football-data.org/2.png",
-      "competitionLogo": "https://crests.football-data.org/BL1.png"
-    },
-    {
-      "id": "fd-560699",
-      "kickoff": 1797784200,
-      "competition": "Premier League",
-      "home": [
-        "Arsenal",
-        "أرسنال"
-      ],
-      "away": [
-        "Manchester United",
-        "Man United",
-        "Man Utd",
-        "مانشستر يونايتد",
-        "مان يونايتد"
-      ],
-      "homeLogo": "https://crests.football-data.org/57.png",
-      "awayLogo": "https://crests.football-data.org/66.png",
-      "competitionLogo": "https://crests.football-data.org/PL.png"
-    },
-    {
-      "id": "fd-558485",
-      "kickoff": 1797786000,
-      "competition": "Serie A",
-      "home": [
-        "Genoa",
-        "جنوى"
-      ],
-      "away": [
-        "Udinese",
-        "أودينيزي"
-      ],
-      "homeLogo": "https://crests.football-data.org/107.png",
-      "awayLogo": "https://crests.football-data.org/115.png",
-      "competitionLogo": "https://crests.football-data.org/c111.png"
-    },
-    {
-      "id": "fd-564789",
-      "kickoff": 1797787800,
-      "competition": "LaLiga",
-      "home": [
-        "Getafe",
-        "خيتافي"
-      ],
-      "away": [
-        "Levante",
-        "ليفانتي"
-      ],
-      "homeLogo": "https://crests.football-data.org/82.png",
-      "awayLogo": "https://crests.football-data.org/88.png",
-      "competitionLogo": "https://crests.football-data.org/laliga.png"
-    },
-    {
-      "id": "fd-564790",
-      "kickoff": 1797787800,
-      "competition": "LaLiga",
-      "home": [
-        "Alavés",
-        "ألافيس"
-      ],
-      "away": [
-        "Elche",
-        "إلتشي"
-      ],
-      "homeLogo": "https://crests.football-data.org/263.png",
-      "awayLogo": "https://crests.football-data.org/285.png",
-      "competitionLogo": "https://crests.football-data.org/laliga.png"
-    },
-    {
-      "id": "ff-8wphwsfzzxqhl3kjsgmp34wt0",
-      "kickoff": 1797789600,
-      "competition": "Botola Pro",
-      "home": [
-        "Renaissance Zemamra",
-        "RCA Zemamra",
-        "نهضة الزمامرة"
-      ],
-      "away": [
-        "KAC Marrakesh",
-        "Kawkab",
-        "الكوكب المراكشي"
-      ],
-      "homeLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/400093160",
-      "awayLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/2147482107"
-    },
-    {
-      "id": "fd-567386",
-      "kickoff": 1797789600,
-      "competition": "Liga Portugal",
-      "home": [
-        "Estrela Amadora",
-        "Amadora",
-        "إستريلا أمادورا"
-      ],
-      "away": [
-        "CS Marítimo",
-        "Marítimo",
-        "ماريتيمو"
-      ],
-      "homeLogo": "https://crests.football-data.org/9136.png",
-      "awayLogo": "https://crests.football-data.org/5575.png",
-      "competitionLogo": "https://crests.football-data.org/PPL.png"
-    },
-    {
-      "id": "fd-565893",
-      "kickoff": 1797791400,
-      "competition": "Bundesliga",
-      "home": [
-        "Schalke",
-        "شالكه"
-      ],
-      "away": [
-        "Borussia Mönchengladbach",
-        "Mönchengladbach",
-        "Moenchengladbach",
-        "Gladbach",
-        "مونشنغلادباخ",
-        "غلادباخ"
-      ],
-      "homeLogo": "https://crests.football-data.org/6.png",
-      "awayLogo": "https://crests.football-data.org/18.png",
-      "competitionLogo": "https://crests.football-data.org/BL1.png"
-    },
-    {
       "id": "fd-558795",
       "kickoff": 1797793200,
       "competition": "Eredivisie",
@@ -792,7 +407,7 @@
       ],
       "away": [
         "Moghreb Tétouan",
-        "Moghreb Athletic de Tétouan",
+        "Tétouan",
         "المغرب التطواني"
       ],
       "homeLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/2147482108",
@@ -1232,6 +847,38 @@
       ]
     },
     {
+      "id": "fd-560705",
+      "kickoff": 1798297200,
+      "competition": "Premier League",
+      "home": [
+        "Everton",
+        "إيفرتون"
+      ],
+      "away": [
+        "Sunderland",
+        "سندرلاند"
+      ],
+      "homeLogo": "https://crests.football-data.org/62.png",
+      "awayLogo": "https://crests.football-data.org/71.png",
+      "competitionLogo": "https://crests.football-data.org/PL.png"
+    },
+    {
+      "id": "fd-560708",
+      "kickoff": 1798297200,
+      "competition": "Premier League",
+      "home": [
+        "Fulham",
+        "فولهام"
+      ],
+      "away": [
+        "Brighton",
+        "برايتون"
+      ],
+      "homeLogo": "https://crests.football-data.org/63.png",
+      "awayLogo": "https://crests.football-data.org/397.png",
+      "competitionLogo": "https://crests.football-data.org/PL.png"
+    },
+    {
       "id": "fd-560711",
       "kickoff": 1798297200,
       "competition": "Premier League",
@@ -1264,38 +911,6 @@
       ],
       "homeLogo": "https://crests.football-data.org/73.png",
       "awayLogo": "https://crests.football-data.org/bournemouth.png",
-      "competitionLogo": "https://crests.football-data.org/PL.png"
-    },
-    {
-      "id": "fd-560705",
-      "kickoff": 1798297200,
-      "competition": "Premier League",
-      "home": [
-        "Everton",
-        "إيفرتون"
-      ],
-      "away": [
-        "Sunderland",
-        "سندرلاند"
-      ],
-      "homeLogo": "https://crests.football-data.org/62.png",
-      "awayLogo": "https://crests.football-data.org/71.png",
-      "competitionLogo": "https://crests.football-data.org/PL.png"
-    },
-    {
-      "id": "fd-560708",
-      "kickoff": 1798297200,
-      "competition": "Premier League",
-      "home": [
-        "Fulham",
-        "فولهام"
-      ],
-      "away": [
-        "Brighton",
-        "برايتون"
-      ],
-      "homeLogo": "https://crests.football-data.org/63.png",
-      "awayLogo": "https://crests.football-data.org/397.png",
       "competitionLogo": "https://crests.football-data.org/PL.png"
     },
     {
@@ -1367,7 +982,7 @@
       "competition": "Botola Pro",
       "home": [
         "Moghreb Tétouan",
-        "Moghreb Athletic de Tétouan",
+        "Tétouan",
         "المغرب التطواني"
       ],
       "away": [
