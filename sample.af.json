@@ -6,8 +6,8 @@
   "response": [
     {
       "fixture": { "id": 9001, "date": "2026-12-19T19:00:00+00:00", "timestamp": 1797706800, "status": { "long": "Not Started", "short": "NS" } },
-      "league": { "id": 12, "name": "CAF Champions League", "country": "World", "season": 2026 },
-      "teams": { "home": { "id": 1, "name": "ES Tunis" }, "away": { "id": 2, "name": "Petro de Luanda" } }
+      "league": { "id": 12, "name": "CAF Champions League", "country": "World", "logo": "https://media.api-sports.io/football/leagues/12.png", "season": 2026 },
+      "teams": { "home": { "id": 1, "name": "ES Tunis", "logo": "https://media.api-sports.io/football/teams/1.png" }, "away": { "id": 2, "name": "Petro de Luanda" } }
     },
     {
       "fixture": { "id": 9002, "date": "2026-12-19T16:00:00+00:00", "timestamp": 1797696000, "status": { "long": "Halftime", "short": "HT" } },

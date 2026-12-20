@@ -1,8 +1,8 @@
 {
   "matches": [
-    {"id": 1001, "utcDate": "2026-12-05T12:30:00Z", "status": "TIMED", "competition": {"name": "Premier League", "code": "PL"},
-     "homeTeam": {"id": 61, "name": "Chelsea FC", "shortName": "Chelsea", "tla": "CHE"},
-     "awayTeam": {"id": 64, "name": "Liverpool FC", "shortName": "Liverpool", "tla": "LIV"}},
+    {"id": 1001, "utcDate": "2026-12-05T12:30:00Z", "status": "TIMED", "competition": {"name": "Premier League", "code": "PL", "emblem": "https://crests.football-data.org/PL.png"},
+     "homeTeam": {"id": 61, "name": "Chelsea FC", "shortName": "Chelsea", "tla": "CHE", "crest": "https://crests.football-data.org/61.svg"},
+     "awayTeam": {"id": 64, "name": "Liverpool FC", "shortName": "Liverpool", "tla": "LIV", "crest": "https://crests.football-data.org/64.png"}},
     {"id": 1002, "utcDate": "2026-12-05T14:30:00Z", "status": "TIMED", "competition": {"name": "Bundesliga", "code": "BL1"},
      "homeTeam": {"id": 3, "name": "Bayer 04 Leverkusen", "shortName": "Leverkusen", "tla": "B04"},
      "awayTeam": {"id": 18, "name": "Borussia Mönchengladbach", "shortName": "M'gladbach", "tla": "BMG"}},

@@ -13,7 +13,10 @@
       "away": [
         "Liverpool",
         "ليفربول"
-      ]
+      ],
+      "homeLogo": "https://crests.football-data.org/61.png",
+      "awayLogo": "https://crests.football-data.org/64.png",
+      "competitionLogo": "https://crests.football-data.org/PL.png"
     },
     {
       "id": "fd-1002",
@@ -113,7 +116,9 @@
         "Atlético Petróleos",
         "Petróleos de Luanda",
         "بترو أتلتيكو"
-      ]
+      ],
+      "homeLogo": "https://media.api-sports.io/football/teams/1.png",
+      "competitionLogo": "https://media.api-sports.io/football/leagues/12.png"
     },
     {
       "id": "ff-89wyi4t2hcthu55n02uafetxw",
@@ -128,7 +133,9 @@
         "Al Hilal",
         "Hilal",
         "الهلال"
-      ]
+      ],
+      "homeLogo": "https://api.fifa.com/api/v3/picture/teams-sq-4/e8vx5q2foz1r1ytu2mgbfj0m",
+      "competitionLogo": "https://api.fifa.com/api/v3/picture/competitions-sq-4/2000000091"
     },
     {
       "id": "ff-6zabn41l3bcm4l5dx82rjvgus",

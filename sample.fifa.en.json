@@ -14,7 +14,8 @@
             "Description": "Espérance de Tunisie"
           }
         ],
-        "ShortClubName": "Tunis"
+        "ShortClubName": "Tunis",
+        "PictureUrl": null
       },
       "Away": {
         "IdTeam": "2147482335",
@@ -41,7 +42,8 @@
             "Description": "Al Riyadh"
           }
         ],
-        "ShortClubName": "Riyadh"
+        "ShortClubName": "Riyadh",
+        "PictureUrl": "https://api.fifa.com/api/v3/picture/teams-{format}-{size}/e8vx5q2foz1r1ytu2mgbfj0m"
       },
       "Away": {
         "IdTeam": "1943992",

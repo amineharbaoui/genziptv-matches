@@ -16,14 +16,18 @@ Football data provided by the Football-Data.org API.
       "kickoff": 1796473800,
       "competition": "Premier League",
       "home": ["Chelsea", "تشيلسي", "تشلسي"],
-      "away": ["Liverpool", "ليفربول"]
+      "away": ["Liverpool", "ليفربول"],
+      "homeLogo": "https://crests.football-data.org/61.png",
+      "awayLogo": "https://crests.football-data.org/64.png",
+      "competitionLogo": "https://crests.football-data.org/PL.png"
     }
   ]
 }
 ```
 
 `kickoff` is in seconds since 1970, UTC. Each team is every name a TV guide may give it, the name to
-show first. The file says nothing about channels: no service can know what a playlist holds.
+show first. The three logos are addresses of pictures kept by the source of the match, each left out
+where the source has none: a PNG of 150 to 200 pixels, never an SVG. The file says nothing about channels: no service can know what a playlist holds.
 
 ## Which matches
 

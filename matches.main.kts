@@ -168,13 +168,15 @@ fun JsonObject.text(key: String): String? = get(key)?.takeUnless { it.isJsonNull
 
 val gson = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
 
-fun entry(id: String, kickoff: Long, competition: String, home: List<String>, away: List<String>) =
+/** [logos] are the pictures of the home team, of the away team and of the competition; one the source does not have is left out. */
+fun entry(id: String, kickoff: Long, competition: String, home: List<String>, away: List<String>, logos: List<String?>) =
   JsonObject().apply {
     addProperty("id", id)
     addProperty("kickoff", kickoff)
     addProperty("competition", competition)
     add("home", gson.toJsonTree(home))
     add("away", gson.toJsonTree(away))
+    listOf("homeLogo", "awayLogo", "competitionLogo").zip(logos).forEach { (key, logo) -> if (logo != null) addProperty(key, logo) }
   }
 
 var skipped = 0
@@ -185,7 +187,13 @@ val unset = HashSet<String>()
 // FIFA's calendar
 
 /** A match of the calendar, its teams by their ids. */
-class Listed(val id: String, val kickoff: Long, val competition: String, val home: String, val away: String)
+class Listed(val id: String, val kickoff: Long, val competition: String, val home: String, val away: String, val logo: String?)
+
+/** The competitions the calendar has a picture of, by their ids: for the others it answers with an empty picture. */
+val pictured = setOf("2000000091", "2000000128", "2000000103", "2000001041", "2000001035", "2000001042", "2000001033", "504", "400132623", "400125862", "2000000060", "2000000054")
+
+/** The picture of every team the calendar has one of, by the team's id: 150 pixels square, the size "sq-4". */
+val pictures = HashMap<String, String>()
 
 val listed = LinkedHashMap<String, Listed>()
 
@@ -207,9 +215,11 @@ fun read(answer: String): Int {
         val id = team?.text("IdTeam")
         val said = team?.get("TeamName")?.takeIf { it.isJsonArray }?.asJsonArray?.mapNotNull { it.asJsonObject.text("Description") }.orEmpty()
         if (id != null && said.isNotEmpty()) given.getOrPut(id) { LinkedHashSet() } += said + listOfNotNull(team.text("ShortClubName"))
+        if (id != null) team.text("PictureUrl")?.let { pictures.putIfAbsent(id, it.replace("{format}", "sq").replace("{size}", "4")) }
         id.takeIf { said.isNotEmpty() }
       }
-    val competition = fifa[match.text("IdCompetition")] ?: continue
+    val competitionId = match.text("IdCompetition")
+    val competition = fifa[competitionId] ?: continue
     if (runCatching { match["MatchStatus"].asInt }.getOrNull() !in comingFifa) continue
     val id = match.text("IdMatch") ?: continue
     val kickoff = runCatching { Instant.parse(match.text("Date")).epochSecond }.getOrNull()
@@ -218,7 +228,8 @@ fun read(answer: String): Int {
       unset += id
       continue
     }
-    listed.putIfAbsent(id, Listed(id, kickoff, competition, sides[0]!!, sides[1]!!))
+    val logo = competitionId.takeIf { it in pictured }?.let { "https://api.fifa.com/api/v3/picture/competitions-sq-4/$it" }
+    listed.putIfAbsent(id, Listed(id, kickoff, competition, sides[0]!!, sides[1]!!, logo))
   }
   return results.size()
 }
@@ -239,7 +250,7 @@ fun fifaMatches(): List<JsonObject> {
       val keys = said.map(::fold).filter { name -> name.all { it == ' ' || it in 'a'..'z' || it.isDigit() } }.flatMap { listOf(it, fold(ending(it)), fold(bare(it))) }.distinct()
       names(keys.firstNotNullOfOrNull { groups[it] }, ending(english), said).also { all -> for (key in listOf(english, ending(english), bare(english))) learned.putIfAbsent(fold(key), all) }
     }
-  return listed.values.map { entry("ff-${it.id}", it.kickoff, it.competition, named.getValue(it.home), named.getValue(it.away)) }
+  return listed.values.map { entry("ff-${it.id}", it.kickoff, it.competition, named.getValue(it.home), named.getValue(it.away), listOf(pictures[it.home], pictures[it.away], it.logo)) }
 }
 
 // football-data.org
@@ -259,15 +270,18 @@ fun names(team: JsonObject): List<String>? {
   return names(known, short ?: ending(name), if (known.isEmpty()) listOf(name) else emptyList())
 }
 
+/** A crest as a PNG: football-data.org keeps one beside every SVG it names, and the app draws no SVG. */
+fun JsonObject.png(key: String) = text(key)?.replace(Regex("\\.svg$"), ".png")
+
 fun footballDataMatches(answer: String): List<JsonObject> =
   JsonParser.parseString(answer).asJsonObject.getAsJsonArray("matches").mapNotNull { element ->
     val match = element.asJsonObject
     val competition = runCatching { footballData[match.getAsJsonObject("competition")["code"].asString] }.getOrNull() ?: return@mapNotNull null
     if (runCatching { match["status"].asString }.getOrNull() !in coming) return@mapNotNull null
     runCatching {
-        val home = names(match.getAsJsonObject("homeTeam"))!!
-        val away = names(match.getAsJsonObject("awayTeam"))!!
-        entry("fd-${match["id"].asLong}", Instant.parse(match["utcDate"].asString).epochSecond, competition, home, away)
+        val (homeTeam, awayTeam) = listOf("homeTeam", "awayTeam").map(match::getAsJsonObject)
+        val logos = listOf(homeTeam.png("crest"), awayTeam.png("crest"), match.getAsJsonObject("competition").png("emblem"))
+        entry("fd-${match["id"].asLong}", Instant.parse(match["utcDate"].asString).epochSecond, competition, names(homeTeam)!!, names(awayTeam)!!, logos)
       }
       .onFailure { skipped++ }
       .getOrNull()
@@ -287,8 +301,8 @@ fun apiFootballMatches(answer: String): List<JsonObject> {
     if (status == "TBD") skipped++
     if (status !in comingApiFootball) return@mapNotNull null
     runCatching {
-        val teams = match.getAsJsonObject("teams")
-        entry("af-${fixture["id"].asLong}", fixture["timestamp"].asLong, competition, names(teams.getAsJsonObject("home"))!!, names(teams.getAsJsonObject("away"))!!)
+        val (home, away) = listOf("home", "away").map(match.getAsJsonObject("teams")::getAsJsonObject)
+        entry("af-${fixture["id"].asLong}", fixture["timestamp"].asLong, competition, names(home)!!, names(away)!!, listOf(home.text("logo"), away.text("logo"), match.getAsJsonObject("league").text("logo")))
       }
       .onFailure { skipped++ }
       .getOrNull()
