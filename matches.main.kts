@@ -370,16 +370,21 @@ val matches: List<JsonObject> =
           failed += "football-data.org: ${it.message}"
           kept("fd-", now.epochSecond)
         }
+    // Without its key API-Football is off: it is asked nothing, and that is no failure of the run.
+    val key = System.getenv("API_FOOTBALL_KEY")?.takeIf { it.isNotBlank() }
     val fromApiFootball =
-      runCatching {
-          val key = System.getenv("API_FOOTBALL_KEY")?.takeIf { it.isNotBlank() } ?: error("API_FOOTBALL_KEY is not set")
-          // One request for each day asked about, of the 100 a day its free plan allows.
-          listOf(today, today.plusDays(1)).flatMap { apiFootballMatches(get("https://v3.football.api-sports.io/fixtures?date=$it", "x-apisports-key", key)) }
-        }
-        .getOrElse {
-          failed += "API-Football: ${it.message}"
-          kept("af-", now.epochSecond)
-        }
+      if (key == null) {
+        kept("af-", now.epochSecond)
+      } else {
+        runCatching {
+            // One request for each day asked about, of the 100 a day its free plan allows.
+            listOf(today, today.plusDays(1)).flatMap { apiFootballMatches(get("https://v3.football.api-sports.io/fixtures?date=$it", "x-apisports-key", key)) }
+          }
+          .getOrElse {
+            failed += "API-Football: ${it.message}"
+            kept("af-", now.epochSecond)
+          }
+      }
     fromFifa + fromFootballData + fromApiFootball
   }
 

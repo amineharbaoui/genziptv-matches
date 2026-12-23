@@ -57,6 +57,10 @@ Morocco, Algeria and Egypt. An id starts with `af-`. That plan answers for yeste
 tomorrow only, so these matches are listed two days ahead, not a week; it allows 100 requests a day,
 and the job makes 6. A paid plan answers for a whole season.
 
+It is **switched off at present**: the job does not give the script the key, and the script then asks
+API-Football nothing. The free plan suspends an account that is called from an address other accounts
+call from, which GitHub's runners are. The line to give the key back is in `.github/workflows/daily.yml`.
+
 **No source yet**: the Libyan Cup. None of the three has it.
 
 ## Set it up

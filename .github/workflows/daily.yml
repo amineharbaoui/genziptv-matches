@@ -27,7 +27,10 @@ jobs:
       - name: Fetch the coming week
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          # API-Football is off. Its free plan suspends an account that is called from an address other accounts
+          # call from, and these runners share theirs. Give the script its key again, with the line below,
+          # once the account's plan allows calls from here:
+          # API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: kotlinc -script matches.main.kts
 
       - name: Publish
